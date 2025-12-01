@@ -1,0 +1,104 @@
+---
+// src/components/Footer.astro
+import '../styles/footer.css';
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col brand-col">
+        <div class="footer-logo">
+          <span class="logo-yo">Hi</span><span class="logo-crema">malaya</span>
+        </div>
+        <p class="footer-description">
+          Desde 1950, creando los mejores helados artesanales con recetas tradicionales 
+          y los ingredientes más frescos. Tu felicidad es nuestro mejor sabor.
+        </p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-title">Enlaces Rápidos</h3>
+        <ul class="footer-links">
+          <li><a href="#hogar">Inicio</a></li>
+          <li><a href="#acerca">Acerca de</a></li>
+          <li><a href="#producto">Productos</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-title">Servicios</h3>
+        <ul class="footer-links">
+          <li><a href="#pedidos">Pedidos en línea</a></li>
+          <li><a href="#delivery">Delivery</a></li>
+          <li><a href="#eventos">Eventos especiales</a></li>
+          <li><a href="#franquicia">Franquicias</a></li>
+          <li><a href="#mayoreo">Venta al mayoreo</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-title">Newsletter</h3>
+        <p class="newsletter-text">
+          Suscríbete para recibir ofertas exclusivas y novedades.
+        </p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Tu correo electrónico" required />
+          <button type="submit" class="newsletter-btn">→</button>
+        </form>
+        <div class="footer-badges">
+          <span class="badge">🏆 Mejor Heladería 2024</span>
+          <span class="badge">⭐ 100% Natural</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Himalaya. Todos los derechos reservados.</p>
+      <div class="footer-legal">
+        <a href="#privacidad">Política de Privacidad</a>
+        <span>|</span>
+        <a href="#terminos">Términos y Condiciones</a>
+        <span>|</span>
+        <a href="#cookies">Cookies</a>
+      </div>
+    </div>
+  </div>
+
+  <button class="scroll-top" id="scrollTop" aria-label="Volver arriba">
+    ↑
+  </button>
+</footer>
+
+<script>
+  const scrollTopBtn = document.getElementById('scrollTop');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 500) {
+      scrollTopBtn?.classList.add('visible');
+    } else {
+      scrollTopBtn?.classList.remove('visible');
+    }
+  });
+
+  scrollTopBtn?.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+
+  document.querySelector('.newsletter-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('¡Gracias por suscribirte! Recibirás nuestras novedades pronto.');
+    (e.target as HTMLFormElement).reset();
+  });
+</script>

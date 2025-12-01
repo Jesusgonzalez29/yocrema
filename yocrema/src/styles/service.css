@@ -1,0 +1,134 @@
+/* src/styles/service.css */
+
+.service {
+  background: linear-gradient(180deg, var(--white) 0%, var(--cream) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.service::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255, 143, 171, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.service-header {
+  text-align: center;
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.service-card {
+  background: var(--white);
+  padding: 40px 30px;
+  border-radius: 25px;
+  text-align: center;
+  transition: all 0.4s;
+  border: 2px solid transparent;
+  box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 60px rgba(255, 143, 171, 0.25);
+  border-color: var(--primary-pink);
+}
+
+.service-icon {
+  font-size: 60px;
+  margin-bottom: 25px;
+  display: inline-block;
+  animation: float 3s ease-in-out infinite;
+}
+
+.service-card:nth-child(2) .service-icon {
+  animation-delay: 0.5s;
+}
+
+.service-card:nth-child(3) .service-icon {
+  animation-delay: 1s;
+}
+
+.service-card:nth-child(4) .service-icon {
+  animation-delay: 1.5s;
+}
+
+.service-card:nth-child(5) .service-icon {
+  animation-delay: 2s;
+}
+
+.service-card:nth-child(6) .service-icon {
+  animation-delay: 2.5s;
+}
+
+.service-card h3 {
+  font-size: 22px;
+  color: var(--dark);
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.service-card p {
+  color: var(--gray);
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.service-link {
+  display: inline-block;
+  color: var(--primary-pink);
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+
+.service-link:hover {
+  color: var(--dark-pink);
+  transform: translateX(5px);
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (max-width: 768px) {
+  .service-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    padding: 35px 25px;
+  }
+
+  .service-icon {
+    font-size: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+}

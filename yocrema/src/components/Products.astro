@@ -1,0 +1,80 @@
+---
+// src/components/Products.astro
+import '../styles/products.css';
+
+const products = [
+  {
+    name: "Fresa Clásica",
+    description: "El sabor tradicional que nos hizo famosos",
+    icon: "🍓",
+    color: "#FF6B9D"
+  },
+  {
+    name: "Vainilla Premium",
+    description: "Cremosa y delicada, hecha con vainilla natural",
+    icon: "🍦",
+    color: "#FFF4E0"
+  },
+  {
+    name: "Chocolate Belga",
+    description: "Intenso sabor con chocolate importado",
+    icon: "🍫",
+    color: "#7C5C4A"
+  },
+  {
+    name: "Mango Tropical",
+    description: "Refrescante y natural, perfecto para el verano",
+    icon: "🥭",
+    color: "#FFB627"
+  },
+  {
+    name: "Limón Granizado",
+    description: "Cítrico y refrescante, ideal para días calurosos",
+    icon: "🍋",
+    color: "#FFF44F"
+  },
+  {
+    name: "Coco Cremoso",
+    description: "Exótico y suave, con coco natural",
+    icon: "🥥",
+    color: "#F5F5DC"
+  },
+  {
+    name: "Pistacho Artesanal",
+    description: "Sofisticado y único, con pistachos premium",
+    icon: "🌰",
+    color: "#93C572"
+  },
+  {
+    name: "Mora Silvestre",
+    description: "Dulce y ácido en perfecta armonía",
+    icon: "🫐",
+    color: "#8B5A8B"
+  }
+];
+---
+
+<section class="products" id="producto">
+  <div class="container">
+    <div class="products-header">
+      <p class="section-tag">NUESTROS SABORES</p>
+      <h2 class="section-title">Descubre Nuestros<br/>Deliciosos Helados</h2>
+      <p class="products-subtitle">
+        Más de 30 sabores artesanales preparados con los mejores ingredientes naturales
+      </p>
+    </div>
+
+    <div class="products-grid">
+      {products.map((product) => (
+        <div class="product-card">
+          <div class="product-icon-wrapper" style={`background: linear-gradient(135deg, ${product.color}, ${product.color}dd)`}>
+            <span class="product-icon">{product.icon}</span>
+          </div>
+          <h3 class="product-name">{product.name}</h3>
+          <p class="product-description">{product.description}</p>
+          <button class="product-btn">Ver más</button>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

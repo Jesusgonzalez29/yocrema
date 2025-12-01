@@ -1,0 +1,57 @@
+---
+// src/components/Header.astro
+import '../styles/header.css';
+---
+
+<header class="header">
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <div class="top-links">
+        <a href="#faq">Preguntas frecuentes</a>
+        <span>|</span>
+        <a href="#ayuda">Ayuda</a>
+        <span>|</span>
+        <a href="#apoyo">Apoyo</a>
+      </div>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <div class="container nav-content">
+      <ul class="nav-menu">
+        <li><a href="#hogar">Hogar</a></li>
+        <li><a href="#acerca">Acerca de</a></li>
+        <li><a href="#producto">Producto</a></li>
+      </ul>
+      
+      <div class="logo">
+        <span class="logo-yo">Hi</span><span class="logo-crema">malaya</span>
+      </div>
+      
+      <ul class="nav-menu">
+        <li><a href="#servicio">Servicio</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+
+      <button class="mobile-menu-btn" aria-label="Menú móvil">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<script>
+  document.querySelector('.mobile-menu-btn')?.addEventListener('click', () => {
+    alert('Menú móvil (implementar funcionalidad según necesites)');
+  });
+</script>

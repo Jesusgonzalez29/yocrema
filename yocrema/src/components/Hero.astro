@@ -1,0 +1,84 @@
+---
+// src/components/Hero.astro
+import '../styles/hero.css';
+---
+
+<section class="hero" id="hogar">
+  <div class="hero-slider">
+    <!-- Slide 1 -->
+    <div class="hero-slide active" style="background-image: url('/images/carousel-1.jpg');">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-subtitle">TRADICIONAL Y DELICIOSO</p>
+        <h1 class="hero-title">Helado Tradicional<br/>Desde 1950</h1>
+        <a href="#acerca" class="hero-btn">Más información</a>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="hero-slide" style="background-image: url('/images/xhe.jpg');">
+      <div class="hero-overlay overlay-2"></div>
+      <div class="hero-content">
+        <p class="hero-subtitle">SABORES ÚNICOS</p>
+        <h1 class="hero-title">Más de 30 Sabores<br/>Artesanales</h1>
+        <a href="#producto" class="hero-btn">Ver productos</a>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="hero-slide" style="background-image: url('/images/hjk.jpg');">
+      <div class="hero-overlay overlay-3"></div>
+      <div class="hero-content">
+        <p class="hero-subtitle">CALIDAD PREMIUM</p>
+        <h1 class="hero-title">100% Natural<br/>Sin Conservantes</h1>
+        <a href="#contacto" class="hero-btn">Contáctanos</a>
+      </div>
+    </div>
+  </div>
+  
+  <button class="slider-arrow slider-prev" aria-label="Anterior">‹</button>
+  <button class="slider-arrow slider-next" aria-label="Siguiente">›</button>
+
+  <div class="slider-dots">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+</section>
+
+<script>
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.dot');
+  let currentSlide = 0;
+
+  function showSlide(n: number) {
+    slides.forEach(slide => slide.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+    
+    slides[n].classList.add('active');
+    dots[n].classList.add('active');
+  }
+
+  document.querySelector('.slider-next')?.addEventListener('click', () => {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide(currentSlide);
+  });
+
+  document.querySelector('.slider-prev')?.addEventListener('click', () => {
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(currentSlide);
+  });
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
+      currentSlide = index;
+      showSlide(currentSlide);
+    });
+  });
+
+  // Auto-slide cada 5 segundos
+  setInterval(() => {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide(currentSlide);
+  }, 5000);
+</script>
